@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Send, Sparkles, CheckCircle, ChevronRight, User, Bot, Loader2, Maximize2, RefreshCw, Smartphone, Monitor, Layout } from 'lucide-react';
+import { Send, CheckCircle, ChevronRight, User, Bot, Loader2, Maximize2, RefreshCw, Smartphone, Monitor, Layout } from 'lucide-react';
 import { getChatResponse, generatePrototype } from './services/geminiService';
 import { db, auth } from './firebase';
 import { collection, addDoc, serverTimestamp, doc, setDoc } from 'firebase/firestore';
@@ -199,23 +199,58 @@ function ChatApp() {
       {/* Header */}
       <header className="bg-white border-b border-srp-border px-8 py-4 flex items-center justify-between z-10 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="w-10 h-10 bg-srp-navy rounded-xl flex items-center justify-center shadow-lg transform -rotate-3">
-            <Sparkles className="text-srp-teal w-6 h-6" />
+          {/* SRP Logo Mark */}
+          <div className="w-10 h-10 bg-srp-navy rounded-xl flex items-center justify-center shadow-lg shrink-0">
+            <svg viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-6 h-5" aria-label="SRP Logo" role="img">
+              <title>Silk Road Professionals</title>
+              <text x="0" y="16" fontFamily="Arial, sans-serif" fontSize="14" fontWeight="700" fill="#00A3AD" letterSpacing="0.5">SRP</text>
+            </svg>
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-extrabold text-xl tracking-tight leading-none text-srp-navy uppercase">SRP Advisor</span>
-            <span className="text-[10px] text-srp-teal font-bold uppercase tracking-[0.3em] mt-1">Idea-to-MVP Engine</span>
+            <span className="font-display font-extrabold text-xl tracking-tight leading-none text-srp-navy">
+              Silk Road Professionals
+            </span>
+            <span className="text-[10px] text-srp-teal font-bold uppercase tracking-[0.3em] mt-1">
+              AI Advisor · Idea-to-MVP Engine
+            </span>
           </div>
         </div>
         <div className="flex items-center gap-8">
           <nav className="hidden md:flex items-center gap-6">
-            <button className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest">Services</button>
-            <button className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest">Portfolio</button>
-            <button className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest">About</button>
+            <a
+              href="https://srpsoftware.com/#services"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest"
+            >
+              Services
+            </a>
+            <a
+              href="https://srpsoftware.com/#portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest"
+            >
+              Portfolio
+            </a>
+            <a
+              href="https://srpsoftware.com/#about"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs font-bold text-srp-navy/60 hover:text-srp-teal transition-colors uppercase tracking-widest"
+            >
+              About
+            </a>
           </nav>
-          <button className="bg-srp-teal text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-[#008A93] transition-all shadow-[0_4px_14px_0_rgba(0,163,173,0.39)] hover:shadow-[0_6px_20px_rgba(0,163,173,0.23)] active:scale-95 uppercase tracking-widest">
+          <a
+            href="https://srpsoftware.com/#contact"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Book Consultation (opens in new tab)"
+            className="bg-srp-teal text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-srp-teal-dark transition-all shadow-[0_4px_14px_0_rgba(0,163,173,0.39)] hover:shadow-[0_6px_20px_rgba(0,163,173,0.23)] active:scale-95 uppercase tracking-widest"
+          >
             Book Consultation
-          </button>
+          </a>
         </div>
       </header>
 
@@ -389,6 +424,16 @@ function ChatApp() {
           </div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-srp-border px-8 py-3 flex items-center justify-between">
+        <p className="text-[11px] text-srp-navy/40 font-semibold">
+          © {new Date().getFullYear()} Silk Road Professionals. All rights reserved.
+        </p>
+        <p className="text-[11px] text-srp-navy/30 font-medium italic">
+          Building trust between programming teams and international clients.
+        </p>
+      </footer>
     </div>
   );
 }
